@@ -1,146 +1,105 @@
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ExternalLink, Github } from "lucide-react";
-import nlpImage from "@/assets/project-nlp.jpg";
+import { Badge } from "@/components/ui/badge";
+import { Github, ExternalLink } from "lucide-react";
+import projectNlpImage from "@/assets/project-nlp.jpg";
 import webDevImage from "@/assets/web-dev.jpg";
 
+const projects = [
+  {
+    title: "NLP Research Project",
+    description: "A web-based platform for visualizing and analyzing NLP data, featuring interactive charts and a user-friendly interface for researchers.",
+    image: projectNlpImage,
+    stack: ["React", "D3.js", "Node.js", "Python"],
+    demoUrl: "#",
+    githubUrl: "#",
+  },
+  {
+    title: "E-commerce Website",
+    description: "A full-featured e-commerce site with a modern design, product management, and a secure checkout process.",
+    image: webDevImage,
+    stack: ["Next.js", "Stripe", "Supabase", "Tailwind CSS"],
+    demoUrl: "#",
+    githubUrl: "#",
+  },
+];
+
 const Projects = () => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
+
   return (
-    <section id="projects" className="py-20 bg-secondary/30">
+    <section id="projects" className="py-24 bg-secondary">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-primary">
-          Featured Projects
-        </h2>
-        
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
-          <Card className="group gradient-card border-border shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 overflow-hidden">
-            <div className="relative h-48 overflow-hidden">
-              <img 
-                src={nlpImage} 
-                alt="NLP Summarizer Project" 
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
-            </div>
-            <CardHeader>
-              <CardTitle className="text-2xl text-primary group-hover:text-primary-light transition-colors">
-                Automated NLP Summarizer
-              </CardTitle>
-              <CardDescription className="text-base">
-                AI-powered content summarization using Large Language Models
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Key Features:</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Transcript extraction and intelligent summarization in both English and Urdu languages</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Support for YouTube links with automatic content processing</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>File upload functionality for various media formats</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Advanced NLP algorithms powered by state-of-the-art Large Language Models</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="font-semibold text-lg">Tech Stack:</h4>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">React JS</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">Flask</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">SQL Server</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">NLP</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">LLMs</span>
-                </div>
-              </div>
-
-              <div className="flex gap-4 pt-4">
-                <Button className="group/btn transition-smooth hover:scale-105 hover:shadow-lg hover:shadow-primary/50">
-                  <ExternalLink className="mr-2 h-4 w-4 group-hover/btn:rotate-45 transition-transform" />
-                  Live Demo
-                </Button>
-                <Button variant="outline" className="group/btn transition-smooth hover:scale-105">
-                  <Github className="mr-2 h-4 w-4 group-hover/btn:scale-110 transition-transform" />
-                  View Code
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Second Project Card */}
-          <Card className="group gradient-card border-border shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 overflow-hidden">
-            <div className="relative h-48 overflow-hidden">
-              <img 
-                src={webDevImage} 
-                alt="Web Development Projects" 
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
-            </div>
-            <CardHeader>
-              <CardTitle className="text-2xl text-primary group-hover:text-primary-light transition-colors">
-                Portfolio Web Applications
-              </CardTitle>
-              <CardDescription className="text-base">
-                Collection of responsive and interactive web applications
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="space-y-4">
-                <h4 className="font-semibold text-lg">Key Highlights:</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Responsive design with mobile-first approach</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Modern UI/UX with smooth animations and transitions</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Performance optimized with code splitting and lazy loading</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-primary font-bold">•</span>
-                    <span>Cross-browser compatibility and SEO optimization</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-2">
-                <h4 className="font-semibold text-lg">Tech Stack:</h4>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">React JS</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">TypeScript</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">Tailwind CSS</span>
-                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-md text-sm">WordPress</span>
-                </div>
-              </div>
-
-              <div className="flex gap-4 pt-4">
-                <Button className="group/btn transition-smooth hover:scale-105 hover:shadow-lg hover:shadow-primary/50">
-                  <ExternalLink className="mr-2 h-4 w-4 group-hover/btn:rotate-45 transition-transform" />
-                  View Work
-                </Button>
-                <Button variant="outline" className="group/btn transition-smooth hover:scale-105">
-                  <Github className="mr-2 h-4 w-4 group-hover/btn:scale-110 transition-transform" />
-                  GitHub
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={containerVariants}
+          className="text-center"
+        >
+          <h2 className="text-4xl font-bold mb-12">Projects</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {projects.map((project, index) => (
+              <motion.div key={index} variants={itemVariants}>
+                <Card className="h-full flex flex-col overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-48 object-cover"
+                  />
+                  <CardHeader>
+                    <CardTitle>{project.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-muted-foreground mb-4">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <Badge key={tech} variant="secondary">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                  <CardFooter className="flex justify-end gap-4">
+                    <Button asChild variant="outline">
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4" />
+                        GitHub
+                      </a>
+                    </Button>
+                    <Button asChild>
+                      <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Demo
+                      </a>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

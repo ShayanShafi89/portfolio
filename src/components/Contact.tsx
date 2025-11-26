@@ -1,83 +1,114 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/components/ui/use-toast";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+
+const formSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters."),
+  email: z.string().email("Invalid email address."),
+  message: z.string().min(10, "Message must be at least 10 characters."),
+});
 
 const Contact = () => {
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "shayankiet@gmail.com",
-      link: "mailto:shayankiet@gmail.com",
+  const { toast } = useToast();
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
     },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+92 316 255 1841",
-      link: "tel:+923162551841",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Block-Q, North Nazimabad, Karachi",
-      link: null,
-    },
-  ];
+  });
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    // Here you would typically send the form data to a server
+    console.log(values);
+    toast({
+      title: "Message Sent!",
+      description: "Thank you for reaching out. I will get back to you shortly.",
+    });
+    form.reset();
+  };
+
+  const variants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: { opacity: 1, y: 0 },
+  };
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-24 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-primary">
-          Get In Touch
-        </h2>
-        
-        <div className="max-w-4xl mx-auto">
-          <Card className="gradient-card border-border shadow-lg">
-            <CardHeader>
-              <CardTitle className="text-2xl text-center">
-                Let's work together on your next project
-              </CardTitle>
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={variants}
+          transition={{ duration: 0.8 }}
+        >
+          <Card className="max-w-2xl mx-auto shadow-lg">
+            <CardHeader className="text-center">
+              <CardTitle className="text-3xl font-bold">Contact Me</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid md:grid-cols-3 gap-6">
-                {contactInfo.map((item, index) => (
-                  <div 
-                    key={index}
-                    className="flex flex-col items-center text-center p-6 rounded-lg bg-secondary/50 hover:bg-secondary transition-smooth"
-                  >
-                    <div className="p-3 rounded-full bg-primary/10 mb-4">
-                      <item.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <h3 className="font-semibold text-sm text-muted-foreground mb-2">
-                      {item.label}
-                    </h3>
-                    {item.link ? (
-                      <a 
-                        href={item.link}
-                        className="text-foreground hover:text-primary transition-smooth"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-foreground">{item.value}</p>
+            <CardContent>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your Name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
                     )}
-                  </div>
-                ))}
-              </div>
-              
-              <div className="text-center pt-4">
-                <Button 
-                  size="lg" 
-                  className="transition-smooth hover:scale-105"
-                  onClick={() => window.location.href = 'mailto:shayankiet@gmail.com'}
-                >
-                  <Mail className="mr-2 h-5 w-5" />
-                  Send Email
-                </Button>
-              </div>
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your Email" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Message</FormLabel>
+                        <FormControl>
+                          <Textarea placeholder="Your Message" className="resize-none" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full">Send Message</Button>
+                </form>
+              </Form>
             </CardContent>
           </Card>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

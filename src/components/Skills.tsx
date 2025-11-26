@@ -1,79 +1,73 @@
-import { Code2, Workflow } from "lucide-react";
+import { motion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckCircle } from "lucide-react";
+
+const skills = [
+  { name: "HTML5", icon: "logos:html-5" },
+  { name: "CSS3", icon: "logos:css-3" },
+  { name: "JavaScript", icon: "logos:javascript" },
+  { name: "TypeScript", icon: "logos:typescript-icon" },
+  { name: "React", icon: "logos:react" },
+  { name: "Next.js", icon: "logos:nextjs-icon" },
+  { name: "Node.js", icon: "logos:nodejs-icon" },
+  { name: "Tailwind CSS", icon: "logos:tailwindcss-icon" },
+  { name: "Figma", icon: "logos:figma" },
+  { name: "Firebase", icon: "logos:firebase" },
+  { name: "Supabase", icon: "logos:supabase-icon" },
+  { name: "Git", icon: "logos:git-icon" },
+];
 
 const Skills = () => {
-  const devSkills = [
-    "HTML5 / CSS3",
-    "JavaScript",
-    "React JS",
-    "Python / Flask",
-    "C#",
-    "SQL Server",
-  ];
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
 
-  const pmSkills = [
-    "Agile & Scrum",
-    "Task Management",
-    "Team Collaboration",
-    "Risk Assessment",
-    "Trello, Asana",
-    "Slack, Notion",
-  ];
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, scale: 0.8, y: 30 },
+    visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.5 } },
+  };
 
   return (
-    <section id="skills" className="py-20">
+    <section id="skills" className="py-24 bg-background">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-primary">
-          Skills & Expertise
-        </h2>
-        
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          <Card className="gradient-card border-border shadow-lg hover:shadow-xl transition-smooth hover:-translate-y-2">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3 text-2xl">
-                <div className="p-3 rounded-lg bg-primary/10">
-                  <Code2 className="h-6 w-6 text-primary" />
-                </div>
-                Development Skills
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-3">
-                {devSkills.map((skill, index) => (
-                  <span
-                    key={index}
-                    className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium hover:bg-primary/20 transition-smooth cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="gradient-card border-border shadow-lg hover:shadow-xl transition-smooth hover:-translate-y-2">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3 text-2xl">
-                <div className="p-3 rounded-lg bg-accent/10">
-                  <Workflow className="h-6 w-6 text-accent" />
-                </div>
-                Project Management
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-3">
-                {pmSkills.map((skill, index) => (
-                  <span
-                    key={index}
-                    className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-medium hover:bg-accent/20 transition-smooth cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+        <motion.div
+          ref={ref}
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={containerVariants}
+          className="text-center"
+        >
+          <h2 className="text-4xl font-bold mb-12">My Skills</h2>
+          <motion.div
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6"
+            variants={containerVariants}
+          >
+            {skills.map((skill, index) => (
+              <motion.div key={index} variants={itemVariants}>
+                <Card className="h-full flex flex-col items-center justify-center p-4 shadow-md hover:shadow-xl transition-shadow duration-300">
+                  <CardContent className="flex flex-col items-center gap-2">
+                    <span
+                      className="iconify text-4xl mb-2"
+                      data-icon={skill.icon}
+                    ></span>
+                    <p className="font-semibold text-center">{skill.name}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

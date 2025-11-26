@@ -3,23 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>M. Shayan Shafi | Web Developer & Project Coordinator</title>
-    <meta name="description" content="Professional portfolio of M. Shayan Shafi - Web Developer and Project Coordinator specializing in React, JavaScript, and full-stack development. Based in Karachi, Pakistan." />
-    <meta name="author" content="M. Shayan Shafi" />
+    <title>shayan-126905</title>
+    <meta name="description" content="Portfolio of shayan-126905 - Web Developer and Project Coordinator specializing in React, JavaScript, and full-stack development. Based in Karachi, Pakistan." />
+    <meta name="author" content="shayan-126905" />
     <meta name="keywords" content="Web Developer, React Developer, JavaScript, Project Manager, Full Stack Developer, Karachi, Pakistan" />
 
-    <meta property="og:title" content="M. Shayan Shafi | Web Developer & Project Coordinator" />
-    <meta property="og:description" content="Professional portfolio showcasing web development projects and experience in React, JavaScript, and project management." />
+    <meta property="og:title" content="shayan-126905" />
+    <meta property="og:description" content="Portfolio of shayan-126905 showcasing web development projects and experience in React, JavaScript, and project management." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
   </head>
 
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+      // Import the functions you need from the SDKs you need
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-analytics.js";
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+    
+      // Your web app's Firebase configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+      const firebaseConfig = {
+        apiKey: "AIzaSyC3sYSp5CnUhdl7Ac-tzppITYxBpfYhYLE",
+        authDomain: "portfolio-dbdc3.firebaseapp.com",
+        projectId: "portfolio-dbdc3",
+        storageBucket: "portfolio-dbdc3.firebasestorage.app",
+        messagingSenderId: "323343145493",
+        appId: "1:323343145493:web:6a7f2c5288050a674a0c1c",
+        measurementId: "G-NGL5VFFRF2"
+      };
+    
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+    </script>
   </body>
 </html>
